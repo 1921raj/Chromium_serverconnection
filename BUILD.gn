@@ -1,0 +1,28 @@
+group("all") {
+  deps = [ ":websocket_client" ]
+}
+
+executable("websocket_client") {
+  sources = [
+    "src/main.cc",
+    "src/client.cc",
+    "src/cli.cc",
+  ]
+
+  include_dirs = [
+    "src",
+    "third_party/cli11",
+    "third_party/asio/asio-asio-1-30-2/asio/include",
+    "third_party/websocketpp/websocketpp-0.8.2",
+  ]
+
+  defines = [ 
+    "ASIO_STANDALONE", 
+    "_WEBSOCKETPP_CPP11_STL_",
+    "_WEBSOCKETPP_CPP11_FUNCTIONAL_",
+  ]
+
+  if (is_win) {
+    configs = [ "//build/config:compiler_defaults" ]
+  }
+}
